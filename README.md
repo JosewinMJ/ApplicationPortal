@@ -27,44 +27,30 @@ A high-end, premium recruitment and application management portal built for **Nu
 ## 🛠️ Technology Stack
 
 - **Backend**: Laravel 12 (PHP 8.2+)
-- **Frontend**: React (TypeScript) with Inertia.js
+- **Frontend**: Blade Templates with HTML5
 - **Styling**: Premium Vanilla CSS with Lucide Icons
-- **Database**: MySQL (Optimized with specific indexing)
-- **Tooling**: Vite, XAMPP (Local Environment)
-
----
-
-## ⚡ Performance Optimizations
-
-Recently updated for maximum efficiency:
-- **Optimized Data Fetching**: Implemented row limiting and column filtering for large datasets.
-- **Database Indexing**: Added indexes to `email` and `status` columns for near-instant lookups.
-- **Intelligent Navigation**: Fully dynamic, authentication-aware UI for a seamless user experience.
+- **Database**: SQLite (Pre-configured, no database server setup required)
+- **Tooling**: Built-in PHP CLI Server
 
 ---
 
 ## 💻 Local Setup
 
-1. **Environment**: Ensure you have XAMPP installed with PHP 8.2+.
-2. **Clone & Install**:
+1. **Environment**: Ensure you have PHP 8.2+ installed.
+2. **Install Dependencies**:
    ```bash
-   npm install
    composer install
    ```
-3. **Database**: Create a database named `care_portal` in phpMyAdmin.
+3. **Database**: 
+   The application is configured to use a local **SQLite** database (`database/database.sqlite`) which is already pre-configured. No external MySQL setup or phpMyAdmin is required.
 4. **Configuration**:
-   - Copy `.env.example` to `.env`.
-   - Update `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD`.
-   - Set `APP_URL` to your local path (e.g., `http://localhost/ApplicaitonPortal_php/public`).
-5. **Initialize**:
-   ```bash
-   php artisan migrate
-   php artisan key:generate
-   ```
-6. **Run**:
-   ```bash
-   npm run dev
-   ```
+   - Copy `.env.example` to `.env` if not already present.
+   - Run `php artisan key:generate` to generate your application key.
+5. **Run the Application**:
+   - **Option A (Windows)**: Double-click the [start-admin-dashboard.bat](file:///c:/xampp/htdocs/ApplicaitonPortal_backup/start-admin-dashboard.bat) script.
+   - **Option B (Terminal)**: Run `php artisan serve` in your terminal.
+6. **Access**:
+   - Open your browser and go to `http://localhost:8000`.
 
 ---
 
