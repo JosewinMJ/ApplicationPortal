@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — CarePortal Admin</title>
+    <link rel="icon" type="image/png" href="../NSG-LogoFace.png">
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+
+<body>
+
+    <button class="admin-hamburger" id="admin-hamburger" aria-label="Open menu">&#9776;</button>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">NG</div>
+                <span>Nurses Group</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin.html" class="nav-link active">
+                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="interviews.html" class="nav-link">
+                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    <span>Interviews</span>
+                </a>
+                <a href="questions.html" class="nav-link">
+                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    <span>Questions</span>
+                </a>
+                <div class="nav-spacer"></div>
+                <a href="analytics.html" class="nav-link">
+                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="admin-badge" id="admin-badge">Admin</div>
+                <button id="logout-btn" class="logout-btn">
+                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="top-header">
+                <div class="header-main">
+                    <h1 class="page-title">Admin Command Center</h1>
+                    <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 4px;">Welcome back, Administrator. Here's what's happening today.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" id="search-input" placeholder="Search applicants...">
+                    </div>
+                    <button id="export-button" class="btn-primary">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        <span>Export CSV</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- STATS -->
+            <section class="stats-grid">
+                <div class="stat-card pending">
+                    <div class="stat-title">Pending Apps</div>
+                    <div class="stat-value" id="stat-pending">0</div>
+                    <div class="stat-sub">Action required</div>
+                    <svg class="stat-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; right:20px; bottom:20px; opacity:0.2;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <div class="stat-card interview">
+                    <div class="stat-title">Interviews Today</div>
+                    <div class="stat-value" id="stat-interview-today">0</div>
+                    <div class="stat-sub" id="stat-interview-next">Next: —</div>
+                    <svg class="stat-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; right:20px; bottom:20px; opacity:0.2;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </div>
+
+                <div class="stat-card warning">
+                    <div class="stat-title">Pending Questions</div>
+                    <div class="stat-value" id="stat-questions">0</div>
+                    <div class="stat-sub">Unanswered messages</div>
+                    <svg class="stat-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; right:20px; bottom:20px; opacity:0.2;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                </div>
+                <div class="stat-card total">
+                    <div class="stat-title">New This Month</div>
+                    <div class="stat-value" id="stat-month">0</div>
+                    <div class="stat-sub">Total submissions</div>
+                    <svg class="stat-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; right:20px; bottom:20px; opacity:0.2;"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+                </div>
+            </section>
+
+            <!-- FILTERS -->
+            <section class="filter-bar">
+                <select id="filter-status" class="filter-select">
+
+                    <option>Pending</option>
+                    <option>Accepted</option>
+                    <option>Rejected</option>
+                    <option>Interview Scheduled</option>
+                </select>
+                <select id="filter-role" class="filter-select">
+                    <option value="">All Roles</option>
+                    <option>Care Assistant</option>
+                    <option>Support Worker</option>
+                    <option>Registered Nurse</option>
+                    <option>Senior Carer</option>
+                </select>
+                <select id="filter-location" class="filter-select">
+                    <option value="">All Locations</option>
+                    <option>Yeovil</option>
+                    <option>Weymouth</option>
+                    <option>Poole</option>
+                    <option>Cardiff</option>
+                    <option>Bournemouth</option>
+                </select>
+                <select id="filter-compliance" class="filter-select">
+                    <option value="">All Compliance</option>
+                    <option value="100">Fully Compliant (100%)</option>
+                    <option value="70">Highly Compliant (70%+)</option>
+                    <option value="40">Moderately Compliant (40%+)</option>
+                    <option value="low">Low Compliance (<40%)< /option>
+                </select>
+                <input type="date" id="filter-date-from" class="filter-select" title="From date">
+                <input type="date" id="filter-date-to" class="filter-select" title="To date">
+                <button id="clear-filters" class="btn-ghost">Clear</button>
+            </section>
+
+            <!-- BULK ACTION BAR (hidden by default) -->
+            <div class="bulk-bar hidden" id="bulk-bar">
+                <span id="bulk-count">0 selected</span>
+                <button id="bulk-reject" class="btn-danger-sm">Bulk Reject</button>
+                <button id="bulk-export" class="btn-secondary-sm">Export Selected</button>
+                <button id="bulk-message" class="btn-secondary-sm">Send Message</button>
+                <button id="bulk-clear" class="btn-ghost-sm">Clear selection</button>
+            </div>
+
+
+            <!-- ADMIN TABS NAVIGATION -->
+            <div class="admin-tabs-bar" id="admin-tabs-bar">
+                <button class="admin-tab-btn active" data-status="All">All Applicants</button>
+                <button class="admin-tab-btn" data-status="Pending">New / Pending</button>
+                <button class="admin-tab-btn" data-status="Interview Scheduled">Interview Scheduled</button>
+                <button class="admin-tab-btn" data-status="Accepted">Accepted</button>
+                <button class="admin-tab-btn" data-status="Rejected">Rejected</button>
+            </div>
+
+            <!-- UNIFIED CANDIDATES LIST -->
+            <section class="table-container" id="candidates-section">
+                <div class="table-header" id="candidates-table-header">
+                    <h2 id="candidates-title">All Applicants</h2>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Applicant Name</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Applied On</th>
+                                <th>Compliance</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-candidates"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===== CANDIDATE DETAIL MODAL ===== -->
+    <div class="modal-backdrop hidden" id="detail-modal">
+        <div class="modal modal-wide">
+            <div class="modal-header">
+                <h3>Candidate Details — <span id="modal-title-name"></span></h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+
+            <!-- Modal Tabs -->
+            <div class="modal-tabs">
+                <button class="modal-tab active" data-tab="tab-overview">Application Details</button>
+                <button class="modal-tab" data-tab="tab-profile">Profile & Documents</button>
+                <button class="modal-tab" data-tab="tab-recruitment">Recruitment</button>
+            </div>
+            <div class="modal-body">
+
+                <!-- TAB: OVERVIEW (Application Details) -->
+                <div class="tab-content active" id="tab-overview">
+                    <div class="info-grid">
+                        <div class="info-item"><span class="info-label">ID</span><span class="info-value"
+                                id="detail-id"></span></div>
+                        <div class="info-item"><span class="info-label">Status</span><span
+                                id="detail-status-badge"></span></div>
+                        <div class="info-item"><span class="info-label">Name</span><span class="info-value"
+                                id="detail-name"></span></div>
+                        <div class="info-item"><span class="info-label">Email</span><span class="info-value"
+                                id="detail-email"></span></div>
+                        <div class="info-item"><span class="info-label">Phone</span><span class="info-value"
+                                id="detail-phone"></span></div>
+                        <div class="info-item"><span class="info-label">Location</span><span class="info-value"
+                                id="detail-address"></span></div>
+                        <div class="info-item"><span class="info-label">Pref. Location</span><span class="info-value"
+                                id="detail-workplace"></span></div>
+                        <div class="info-item"><span class="info-label">Applied On</span><span class="info-value"
+                                id="detail-applied"></span></div>
+                        <div class="info-item"><span class="info-label">Role Applied</span><span class="info-value"
+                                id="detail-role"></span></div>
+                        <div class="info-item"><span class="info-label">Compliance</span><span class="info-value"
+                                id="detail-compliance" style="font-weight:700;"></span></div>
+                        <div class="info-item"><span class="info-label">Gender</span><span class="info-value"
+                                id="detail-gender"></span></div>
+                        <div class="info-item"><span class="info-label">Date of Birth</span><span class="info-value"
+                                id="detail-dob"></span></div>
+                        <div class="info-item"><span class="info-label">Age</span><span class="info-value"
+                                id="detail-age"></span></div>
+                        <div class="info-item" style="grid-column: 1 / -1;"><span class="info-label">Message</span><span
+                                class="info-value" id="detail-experience"></span></div>
+                    </div>
+
+                    <h4 style="margin-top: 24px; margin-bottom: 12px; font-size: 14px; color: var(--text-secondary);">
+                        Status History (Audit Trail)</h4>
+                    <div id="status-history-list" style="display:flex; flex-direction:column; gap:8px;">
+                        <p class="empty-msg">No status changes recorded yet.</p>
+                    </div>
+                </div>
+
+                <!-- TAB: PROFILE & DOCUMENTS -->
+                <div class="tab-content" id="tab-profile">
+                    <h4 style="margin-bottom: 12px; font-size: 14px; color: var(--text-secondary);">User Profile Details
+                    </h4>
+                    <div class="info-grid">
+                        <div class="info-item"><span class="info-label">Nationality</span><span class="info-value"
+                                id="detail-nationality"></span></div>
+                        <div class="info-item"><span class="info-label">Degree</span><span class="info-value"
+                                id="detail-degree"></span></div>
+                        <div class="info-item"><span class="info-label">University</span><span class="info-value"
+                                id="detail-university"></span></div>
+                        <div class="info-item"><span class="info-label">Specialization</span><span class="info-value"
+                                id="detail-specialty"></span></div>
+                        <div class="info-item"><span class="info-label">NMC PIN</span><span class="info-value"
+                                id="detail-nmc-pin"></span></div>
+                        <div class="info-item"><span class="info-label">DBS Number</span><span class="info-value"
+                                id="detail-dbs-number"></span></div>
+                        <div class="info-item"><span class="info-label">Share Code</span><span class="info-value"
+                                id="detail-share-code"></span></div>
+                        <div class="info-item"><span class="info-label">Visa Type</span><span class="info-value"
+                                id="detail-visa-type"></span></div>
+                        <div class="info-item" style="grid-column: 1 / -1;"><span class="info-label">Training
+                                Expiry</span><span class="info-value" id="detail-training-expiry"></span></div>
+                    </div>
+
+                    <h4 style="margin-top: 24px; margin-bottom: 12px; font-size: 14px; color: var(--text-secondary);">
+                        Request Document from Applicant</h4>
+                    <div style="display:flex; gap:10px; align-items:center; margin-bottom:16px;">
+                        <select id="doc-request-select" class="filter-select" style="flex:1;">
+                            <option value="">— Select Document —</option>
+                            <option value="Recent Photograph (for ID)">Recent Photograph (for ID)</option>
+                            <option value="Passport or UK Birth Certificate">Passport or UK Birth Certificate</option>
+                            <option value="NMC Pin Certificate">NMC Pin Certificate</option>
+                            <option value="Share Code (Right to Work)">Share Code (Right to Work)</option>
+                            <option value="Driving Licence (if applicable)">Driving Licence (if applicable)</option>
+                            <option value="DBS Certificate (Update Service)">DBS Certificate (Update Service)</option>
+                            <option value="Proof of Address (Last 3 Months)">Proof of Address (Last 3 Months)</option>
+                            <option value="Bank Details (Statement/Letter)">Bank Details (Statement/Letter)</option>
+                            <option value="Training Certificates">Training Certificates</option>
+                            <option value="Certificate of Sponsorship (if applicable)">Certificate of Sponsorship (if
+                                applicable)</option>
+                            <option value="University Term Letter (Students)">University Term Letter (Students)</option>
+                            <option value="University Holiday Letter (Students)">University Holiday Letter (Students)
+                            </option>
+                            <option value="Other">Other (custom)</option>
+                        </select>
+                        <input type="text" id="doc-request-custom" class="filter-select"
+                            placeholder="Custom document name..." style="flex:1; display:none;">
+                        <button id="send-doc-request-btn" class="btn-primary-sm" style="white-space:nowrap;">Send
+                            Request</button>
+                    </div>
+                    <div id="doc-request-msg" style="font-size:12px; min-height:18px; margin-bottom:12px;"></div>
+
+                    <h4 style="margin-bottom: 12px; font-size: 14px; color: var(--text-secondary);">Document Requests
+                        Status</h4>
+                    <div id="doc-requests-list" style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                        <p class="empty-msg" style="grid-column:1/-1;">No documents requested yet.</p>
+                    </div>
+                </div>
+
+                <!-- TAB: RECRUITMENT -->
+                <div class="tab-content" id="tab-recruitment">
+                    <div class="recruitment-grid">
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                            <!-- Notes -->
+                            <div>
+                                <h4 style="margin-bottom: 8px; font-size: 14px;">Admin Notes</h4>
+                                <textarea id="admin-notes-text" placeholder="Internal comments..."
+                                    style="width:100%; height:120px; padding:10px; border-radius:8px; border:1px solid var(--border-color); font-family:inherit; font-size:13px;"></textarea>
+                                <button id="save-notes-btn" class="btn-primary" style="margin-top:8px; width:100%;">Save
+                                    Notes <span id="notes-saved-msg"></span></button>
+                            </div>
+                            <!-- Interview -->
+                            <div>
+                                <h4 style="margin-bottom: 8px; font-size: 14px;">Interview Scheduling</h4>
+                                <div style="display:flex; flex-direction:column; gap:8px;">
+                                    <input type="datetime-local" id="interview-date" class="filter-select"
+                                        style="width:100%;">
+                                    <input type="text" id="interviewer-name" placeholder="Interviewer Name"
+                                        class="filter-select" style="width:100%;">
+                                    <input type="text" id="meeting-link" placeholder="Meeting Link"
+                                        class="filter-select" style="width:100%;">
+                                    <button id="schedule-interview-btn" class="btn-primary" style="width:100%;">Schedule
+                                        & Notify</button>
+                                </div>
+                                <div id="interview-history-list"
+                                    style="margin-top:10px; font-size:12px; color:#64748b;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Status Update Actions -->
+                        <div style="margin-top:20px; padding-top:20px; border-top:1px solid var(--border-color);">
+                            <h4 style="margin-bottom:12px; font-size:14px;">Final Decision</h4>
+                            <div style="display:flex; gap:12px;">
+                                <button onclick="updateApplicantStatus('Accepted')" class="btn-success"
+                                    style="flex:1;">Accept Candidate</button>
+                                <button onclick="updateApplicantStatus('Rejected')" class="btn-danger"
+                                    style="flex:1;">Reject Candidate</button>
+                                <button onclick="updateApplicantStatus('Pending')" class="btn-ghost" style="flex:1;">Set
+                                    back to Pending</button>
+                            </div>
+                        </div>
+
+                        <!-- Manual Notification -->
+                        <div style="margin-top:20px; padding-top:20px; border-top:1px solid var(--border-color);">
+                            <h4 style="margin-bottom:12px; font-size:14px;">Send Custom Notification</h4>
+                            <div style="display:grid; grid-template-columns: 1fr 2fr; gap:12px;">
+                                <input type="text" id="notif-title" placeholder="Title" class="filter-select"
+                                    style="width:100%;">
+                                <div style="display:flex; gap:8px;">
+                                    <input type="text" id="notif-message" placeholder="Message content..."
+                                        class="filter-select" style="flex:1;">
+                                    <button id="send-notif-btn" class="btn-primary-sm">Send</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div><!-- end modal-body -->
+    </div><!-- end modal -->
+    </div><!-- end modal-backdrop -->
+
+    <!-- BULK MESSAGE MODAL -->
+    <div class="modal-backdrop hidden" id="bulk-message-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Send Message to Selected Applicants</h3>
+                <button class="modal-close" id="bulk-modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="bulk-notif-title" class="form-control" placeholder="Message title">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="bulk-notif-message" class="form-control" rows="4"
+                        placeholder="Your message..."></textarea>
+                </div>
+                <button id="bulk-send-notif-btn" class="btn-primary"
+                    style="width:100%; justify-content:center; margin-top:12px;">
+                    Send to All Selected
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+    <script>
+        // Mobile sidebar toggle
+        const adminHamburger = document.getElementById('admin-hamburger');
+        const sidebar = document.querySelector('.sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        function openSidebar() { sidebar.classList.add('open'); overlay.classList.add('active'); }
+        function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('active'); }
+        adminHamburger.addEventListener('click', () => sidebar.classList.contains('open') ? closeSidebar() : openSidebar());
+        overlay.addEventListener('click', closeSidebar);
+        document.querySelectorAll('.sidebar .nav-link').forEach(l => l.addEventListener('click', closeSidebar));
+    </script>
+</body>
+
+</html>

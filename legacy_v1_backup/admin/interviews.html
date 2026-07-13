@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interviews — CarePortal Admin</title>
+    <link rel="icon" type="image/png" href="../NSG-LogoFace.png">
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+
+<body>
+
+    <button class="admin-hamburger" id="admin-hamburger" aria-label="Open menu">&#9776;</button>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">NG</div>
+                <span>Nurses Group</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin.html" class="nav-link">
+                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="interviews.html" class="nav-link active">
+                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    <span>Interviews</span>
+                </a>
+                <a href="questions.html" class="nav-link">
+                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    <span>Questions</span>
+                </a>
+                <div class="nav-spacer"></div>
+                <div class="nav-label">HR Tools</div>
+                <a href="analytics.html" class="nav-link">
+                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="admin-badge" id="admin-badge">Admin</div>
+                <button id="logout-btn" class="logout-btn">
+                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <h1 class="page-title">Interview Schedule</h1>
+                <div class="header-actions">
+                    <select id="week-filter" class="filter-select">
+                        <option value="upcoming">Upcoming</option>
+                        <option value="all">All</option>
+                        <option value="done">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+            </header>
+
+            <!-- Stats row -->
+            <section class="stats-grid">
+                <div class="stat-card total">
+                    <div class="stat-title">Total</div>
+                    <div class="stat-value" id="s-total">0</div>
+                </div>
+                <div class="stat-card pending">
+                    <div class="stat-title">Scheduled</div>
+                    <div class="stat-value" id="s-scheduled">0</div>
+                </div>
+                <div class="stat-card accepted">
+                    <div class="stat-title">Completed</div>
+                    <div class="stat-value" id="s-done">0</div>
+                </div>
+                <div class="stat-card rejected">
+                    <div class="stat-title">Cancelled</div>
+                    <div class="stat-value" id="s-cancelled">0</div>
+                </div>
+            </section>
+
+            <section class="table-container">
+                <div class="table-header">
+                    <h2>All Interviews</h2>
+                </div>
+                <div style="padding: 20px">
+                    <div class="interviews-list" id="interviews-list">
+                        <p class="empty-msg">Loading interviews…</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const TOKEN_KEY = 'adminToken';
+
+        async function init() {
+            const token = sessionStorage.getItem(TOKEN_KEY);
+            if (!token) { window.location.replace('../user dashboard/user-login.html'); return; }
+            const check = await fetch('../api/admin_check.php', { headers: { 'x-admin-token': token } });
+            if (!check.ok) { window.location.replace('../user dashboard/user-login.html'); return; }
+            document.documentElement.style.visibility = 'visible';
+            const email = sessionStorage.getItem('adminEmail');
+
+            const badge = document.getElementById('admin-badge');
+            if (badge && email) badge.textContent = email.split('@')[0];
+            loadInterviews();
+        }
+
+        function authH() { return { 'x-admin-token': sessionStorage.getItem(TOKEN_KEY) || '' }; }
+
+        let allInterviews = [];
+
+        async function loadInterviews() {
+            try {
+                const res = await fetch('../api/get_interviews.php', { headers: authH() });
+                allInterviews = await res.json();
+                updateStats();
+                renderInterviews();
+            } catch (e) {
+                document.getElementById('interviews-list').innerHTML = '<p class="empty-msg">Error loading interviews.</p>';
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('s-total').textContent = allInterviews.length;
+            document.getElementById('s-scheduled').textContent = allInterviews.filter(i => i.status === 'Scheduled').length;
+            document.getElementById('s-done').textContent = allInterviews.filter(i => i.status === 'Done').length;
+            document.getElementById('s-cancelled').textContent = allInterviews.filter(i => i.outcome === 'Cancelled' || i.status === 'Cancelled').length;
+        }
+
+        function renderInterviews() {
+            const filter = document.getElementById('week-filter').value;
+            const now = new Date();
+            let list = allInterviews;
+
+            if (filter === 'upcoming') list = allInterviews.filter(i => i.status === 'Scheduled' && new Date(i.scheduled_date) >= now);
+            if (filter === 'done') list = allInterviews.filter(i => i.status === 'Done');
+            if (filter === 'cancelled') list = allInterviews.filter(i => i.outcome === 'Cancelled');
+
+            list.sort((a, b) => new Date(a.scheduled_date) - new Date(b.scheduled_date));
+
+            const container = document.getElementById('interviews-list');
+            if (!list.length) { container.innerHTML = '<p class="empty-msg">No interviews match this filter.</p>'; return; }
+
+            container.innerHTML = list.map(i => {
+                const cls = i.status === 'Done' ? 'done' : i.outcome === 'Cancelled' ? 'cancelled' : '';
+                const outcomeHtml = i.outcome
+                    ? `<span class="outcome-pill ${(i.outcome || '').toLowerCase()}">${i.outcome}</span>`
+                    : '';
+                return `
+        <div class="interview-card ${cls}">
+            <div class="ic-left">
+                <h4>${i.applicant_name || i.applicant_email}</h4>
+                <p> ${i.applicant_email}</p>
+                <p> ${new Date(i.scheduled_date).toLocaleString('en-GB')}</p>
+                ${i.interviewer ? `<p> Interviewer: ${i.interviewer}</p>` : ''}
+                ${i.meeting_link ? `<p> <a href="${i.meeting_link}" target="_blank">Join Meeting</a></p>` : ''}
+                ${i.notes ? `<p style="font-size:0.8rem;color:#6b7280">Notes: ${i.notes}</p>` : ''}
+            </div>
+            <div class="ic-right">
+                <span class="round-pill">Round ${i.round_number}</span>
+                <span class="status-badge ${(i.status || '').toLowerCase()}">${i.status}</span>
+                ${outcomeHtml}
+                ${i.status !== 'Done' ? `
+                <button onclick="outcome(${i.id},'Passed','${i.applicant_email}',${i.round_number})" class="btn-success" style="padding:5px 12px;font-size:0.78rem;">Pass</button>
+                <button onclick="outcome(${i.id},'Failed','${i.applicant_email}',${i.round_number})" class="btn-danger" style="padding:5px 12px;font-size:0.78rem;">Fail</button>
+                <button onclick="outcome(${i.id},'Cancelled','${i.applicant_email}',${i.round_number})" class="btn-ghost" style="padding:5px 10px;font-size:0.78rem;">Cancel</button>
+                ` : ''}
+            </div>
+        </div>`;
+            }).join('');
+        }
+
+        async function outcome(id, result, email, round) {
+            try {
+                await fetch('../api/update_interview.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', ...authH() },
+                    body: JSON.stringify({ id, status: 'Done', outcome: result, applicant_email: email, round })
+                });
+                await loadInterviews();
+            } catch { alert('Error updating outcome.'); }
+        }
+
+        document.getElementById('week-filter')?.addEventListener('change', renderInterviews);
+
+        document.getElementById('logout-btn')?.addEventListener('click', async () => {
+            await fetch('../api/logout.php', { method: 'POST', headers: authH() });
+            sessionStorage.removeItem(TOKEN_KEY);
+            sessionStorage.removeItem('adminEmail');
+            localStorage.removeItem('isAdmin');
+            window.location.href = '../login.html';
+        });
+
+        // Mobile sidebar
+        const hamburger = document.getElementById('admin-hamburger');
+        const sidebar = document.querySelector('.sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        hamburger?.addEventListener('click', () => sidebar.classList.toggle('open'));
+        overlay?.addEventListener('click', () => { sidebar.classList.remove('open'); overlay.classList.remove('active'); });
+        hamburger?.addEventListener('click', () => overlay.classList.toggle('active'));
+
+        init();
+    </script>
+</body>
+
+</html>

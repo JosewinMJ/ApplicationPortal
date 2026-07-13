@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applicant Dashboard — Nurses Group</title>
+  <link rel="icon" type="image/png" href="../NSG-LogoFace.png">
+  <link rel="stylesheet" href="user-style.css?v=2">
+</head>
+
+<body>
+  <div class="shell">
+    <!-- Mobile Menu Trigger -->
+    <div class="mobile-header">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <img src="../NSG-LogoFace.png" alt="Logo" style="height:32px;">
+        <span style="font-weight:700; font-size:14px; color:var(--brand);">Nurses Group</span>
+      </div>
+      <button id="mobile-menu-btn" class="mobile-menu-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- ═══════════ SIDEBAR ═══════════ -->
+    <div class="sidebar">
+      <div class="logo-area" style="padding:0.75rem 1.25rem 1rem;">
+        <img src="../NSG-Logo.png" alt="Nurses Group" style="width:160px;height:auto;object-fit:contain;display:block;">
+      </div>
+
+      <div class="nav-label">Main</div>
+      <div class="nav-item active" data-section="dashboard">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="1" y="1" width="6" height="6" rx="1" />
+          <rect x="9" y="1" width="6" height="6" rx="1" />
+          <rect x="1" y="9" width="6" height="6" rx="1" />
+          <rect x="9" y="9" width="6" height="6" rx="1" />
+        </svg>
+        Dashboard
+      </div>
+      <div class="nav-item" data-section="applications">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M2 4h12M2 8h8M2 12h5" />
+        </svg>
+        My Applications
+      </div>
+      <div class="nav-item" data-section="interviews">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="1" y="2" width="14" height="12" rx="2" />
+          <path d="M5 2V1M11 2V1M1 6h14" />
+        </svg>
+        Interviews
+      </div>
+      <div class="nav-item" data-section="documents">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 2H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM4 6h8M4 10h5" />
+        </svg>
+        Documents
+      </div>
+      <a class="nav-item" href="../application.html" style="text-decoration:none;">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M8 1v14M1 8h14" />
+        </svg>
+        Apply for a Role
+      </a>
+
+      <div class="nav-label">Support</div>
+      <div class="nav-item" data-section="notifications">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="8" cy="8" r="7" />
+          <path d="M8 7v5M8 5v1" />
+        </svg>
+        Notifications
+        <span class="nav-badge" id="notif-badge" style="display:none">0</span>
+      </div>
+      <div class="nav-item" data-section="questions">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M14 10c0 1.1-.9 2-2 2H4l-3 3V4c0-1.1.9-2 2-2h9c1.1 0 2 .9 2 2v6z" />
+        </svg>
+        Ask a Question
+      </div>
+      <div class="nav-item" data-section="profile">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+        </svg>
+        My Profile
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="avatar" id="sidebar-avatar">?</div>
+          <div>
+            <div class="user-name" id="sidebar-name">Loading...</div>
+            <div class="user-role">Applicant</div>
+          </div>
+        </div>
+        <button id="logout-btn"
+          style="margin-top:10px;width:100%;padding:7px 0;background:#FEE2E2;color:#991B1B;border:1px solid #FECACA;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;">Sign
+          Out</button>
+      </div>
+    </div>
+
+    <div class="main">
+
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button id="back-btn" title="Go back" style="display:none;align-items:center;justify-content:center;width:34px;height:34px;
+                 border-radius:8px;border:1px solid #E2E8F0;background:#fff;cursor:pointer;
+                 color:#475569;font-size:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);
+                 transition:background .15s,box-shadow .15s;flex-shrink:0;"
+            onmouseover="this.style.background='#F1F5F9'" onmouseout="this.style.background='#fff'">
+            &#8592;
+          </button>
+          <div>
+            <div class="page-title" id="topbar-title">Welcome !</div>
+            <div class="page-sub" id="topbar-sub">Loading your dashboard...</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="notif-btn" id="notif-icon-btn" title="Notifications">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" style="color:#64748B">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <div class="notif-dot" id="notif-dot" style="display:none"></div>
+          </div>
+          <div class="profile-btn" id="topbar-avatar">?</div>
+        </div>
+      </div>
+
+      <div id="section-dashboard">
+
+        <!-- Dashboard Hero -->
+        <div class="dashboard-hero">
+          <div class="hero-content">
+            <h2 id="hero-greeting">Welcome back!</h2>
+            <p id="hero-subtext">You're on your way to joining the Nurses Group team. Here's what's happening with your
+              application.</p>
+          </div>
+          <div class="hero-stats">
+            <div class="h-stat">
+              <div class="h-stat-val" id="h-stat-apps">0</div>
+              <div class="h-stat-label">Applications</div>
+            </div>
+            <div class="h-stat">
+              <div class="h-stat-val" id="h-stat-compliance">0%</div>
+              <div class="h-stat-label">Compliance</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <!-- Recruitment Checklist (HR Perspective) -->
+          <div class="card">
+            <div class="card-head">Your Recruitment Checklist</div>
+            <div id="hr-checklist" style="display:flex; flex-direction:column; gap:12px; margin-top:8px;">
+              <div style="color:var(--text-muted); font-size:12px;">Loading your tasks...</div>
+            </div>
+          </div>
+
+          <!-- Compliance Progress (HR Perspective) -->
+          <div class="card">
+            <div class="card-head">Compliance Status</div>
+            <div style="margin-top:8px;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:8px;">
+                <div style="font-size:24px; font-weight:800; color:var(--brand);" id="compliance-pct">0%</div>
+                <div style="font-size:12px; color:var(--text-muted);" id="compliance-status-text">Incomplete</div>
+              </div>
+              <div
+                style="height:10px; background:var(--bg-muted); border-radius:99px; overflow:hidden; border:1px solid var(--border);">
+                <div id="compliance-bar-fill"
+                  style="height:100%; width:0%; background:linear-gradient(90deg, var(--brand), #6366F1); transition:width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                </div>
+              </div>
+              <p style="font-size:11px; color:var(--text-secondary); margin-top:12px; line-height:1.5;">
+                Complete your compliance profile to become <strong>Ready for Placement</strong>.
+                Our HR team prioritizes candidates with 100% compliance.
+              </p>
+              <button onclick="switchSection('documents')" class="doc-btn doc-btn-upload"
+                style="margin-top:12px; width:100%; padding:10px;">Go to Document Vault</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:1.25rem;">
+          <div class="card-head">Your Application Journey</div>
+          <div class="tl" id="dash-journey-tl">
+            <!-- Journey stages will be rendered here -->
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <div class="card-head">Recent Notifications</div>
+            <div class="notif-list" id="dash-notif-list">
+              <div class="notif-row">
+                <div class="ni ni-g">i</div>
+                <div>
+                  <div class="notif-text" style="color:#94A3B8">Loading...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">📋 My Applications</div>
+            <div class="app-list" id="dash-app-list">
+              <div style="color:#94A3B8;font-size:12px">Loading...</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <div class="card-head">📅 Upcoming Interview</div>
+            <div id="dash-interview-box">
+              <div style="color:#94A3B8;font-size:12px;padding:8px 0">Loading...</div>
+            </div>
+          </div>
+          <!-- Quick actions -->
+          <div class="card">
+            <div class="card-head">Quick Actions</div>
+            <div class="quick-actions">
+              <div class="qa-btn qa-btn-featured" onclick="window.location='../application.html'">
+                <span class="qa-btn-icon">+</span>
+                <div class="qa-btn-label" style="font-size:13px;font-weight:600;color:inherit">New Application</div>
+                <div class="qa-btn-sub">Apply for another role</div>
+              </div>
+              <div class="qa-btn" onclick="switchSection('questions')">
+                <span class="qa-btn-icon"></span>
+                <div class="qa-btn-label" style="font-size:13px;font-weight:600;color:#0F172A">Ask a Question</div>
+                <div class="qa-btn-sub">Message the admin team</div>
+              </div>
+              <div class="qa-btn" onclick="switchSection('applications')">
+                <span class="qa-btn-icon"></span>
+                <div class="qa-btn-label" style="font-size:13px;font-weight:600;color:#0F172A">View Applications</div>
+                <div class="qa-btn-sub">Track your submissions</div>
+              </div>
+              <div class="qa-btn" onclick="switchSection('interviews')">
+                <span class="qa-btn-icon"></span>
+                <div class="qa-btn-label" style="font-size:13px;font-weight:600;color:#0F172A">View Interviews</div>
+                <div class="qa-btn-sub">See scheduled sessions</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ────── SECTION: MY APPLICATIONS ────── -->
+      <div id="section-applications" style="display:none">
+        <div class="card">
+          <div class="card-head">📋 All My Applications</div>
+          <div id="all-apps-list" style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+            <div style="color:#94A3B8;font-size:12px">Loading...</div>
+          </div>
+        </div>
+        <div style="margin-top:16px;text-align:right">
+          <a href="../application.html"
+            style="display:inline-flex;align-items:center;gap:8px;background:#2563EB;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;">
+            ＋ Apply for Another Role
+          </a>
+        </div>
+      </div>
+
+      <!-- ────── SECTION: INTERVIEWS ────── -->
+      <div id="section-interviews" style="display:none">
+        <div class="card">
+          <div class="card-head">📅 My Interviews</div>
+          <div id="all-interviews-list" style="display:flex;flex-direction:column;gap:12px;margin-top:4px">
+            <div style="color:#94A3B8;font-size:12px">Loading...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ────── SECTION: DOCUMENTS ────── -->
+
+      <!-- ────── SECTION: NOTIFICATIONS ────── -->
+      <div id="section-notifications" style="display:none">
+        <div class="card">
+          <div class="card-head">🔔 All Notifications</div>
+          <div class="notif-list" id="all-notif-list" style="margin-top:4px">
+            <div style="color:#94A3B8;font-size:12px">Loading...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ────── SECTION: ASK A QUESTION ────── -->
+      <div id="section-questions" style="display:none">
+        <div class="grid2">
+          <div class="card">
+            <div class="card-head">💬 My Questions to Admin</div>
+            <div class="qa-list" id="questions-list" style="margin-top:4px">
+              <div style="color:#94A3B8;font-size:12px">Loading...</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">✉️ Ask a New Question</div>
+            <form id="ask-form" style="display:flex;flex-direction:column;gap:12px;margin-top:4px">
+              <textarea id="ask-message" placeholder="Type your question here..." rows="5"
+                style="width:100%;padding:10px 12px;border:1px solid #E2E8F0;border-radius:8px;font-size:13px;font-family:inherit;resize:vertical;outline:none;transition:border-color .15s;"
+                onfocus="this.style.borderColor='#2563EB'" onblur="this.style.borderColor='#E2E8F0'"></textarea>
+              <button type="submit"
+                style="background:#2563EB;color:#fff;border:none;border-radius:8px;padding:10px 30px;font-size:13px;font-weight:600;cursor:pointer;width:fit-content;align-self:center;">
+                Send Question
+              </button>
+              <div id="ask-msg" style="font-size:12px;text-align:center;min-height:18px;"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ────── SECTION: MY PROFILE ────── -->
+      <div id="section-profile" style="display:none">
+        <div class="card">
+          <div class="card-head" style="display:flex; justify-content:space-between; align-items:center;">
+            My Profile
+            <button id="edit-profile-btn"
+              style="background:var(--brand); color:white; border:none; padding:6px 14px; border-radius:6px; cursor:pointer; font-size:12px; font-weight:600;">Edit
+              Profile</button>
+          </div>
+
+          <!-- Profile Header with Photo Upload -->
+          <div class="profile-header-box"
+            style="display:flex;align-items:center;gap:20px;margin-bottom:20px;padding:10px;background:var(--bg-muted);border-radius:12px;">
+            <div class="profile-avatar-container" style="position:relative;">
+              <div id="profile-avatar-big" class="avatar" style="width:80px;height:80px;font-size:28px;">?</div>
+              <label for="avatar-upload" class="avatar-edit-label"
+                style="position:absolute;bottom:0;right:0;background:var(--brand);color:white;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid white;font-size:14px;"
+                title="Upload Photo">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg>
+              </label>
+              <input type="file" id="avatar-upload" accept="image/*" style="display:none;">
+            </div>
+            <div>
+              <div id="profile-name-big" style="font-size:18px;font-weight:700;color:var(--text-primary);">Loading...
+              </div>
+              <div style="font-size:13px;color:var(--text-muted);">Application Status Dashboard</div>
+              <div style="display:flex;gap:10px;margin-top:8px;">
+                <button class="btn-clear-photo" id="btn-clear-photo"
+                  style="font-size:11px;color:var(--red-txt);background:none;border:none;cursor:pointer;text-decoration:underline;padding:0;display:none;">Remove
+                  Photo</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Read-only profile view -->
+          <div id="profile-content" style="margin-top:4px">
+            <div style="color:#94A3B8;font-size:12px">Loading...</div>
+          </div>
+
+          <!-- Edit Form (hidden by default) -->
+          <div id="profile-edit-form" style="display:none; margin-top:20px;">
+            <form id="edit-profile-form" style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+              <div style="grid-column:1/-1;padding-bottom:4px;border-bottom:2px solid var(--brand);margin-bottom:0">
+                <span style="font-size:13px;font-weight:700;color:var(--brand);">Personal Information</span>
+              </div>
+              <div class="form-group"><label style="font-size:11px; font-weight:700; color:#64748B;">Phone</label><input
+                  type="text" name="phone" class="filter-select" style="width:100%;" placeholder="Enter phone number">
+              </div>
+              <div class="form-group"><label
+                  style="font-size:11px; font-weight:700; color:#64748B;">Nationality</label><input type="text"
+                  name="nationality" class="filter-select" style="width:100%;" placeholder="e.g. British, Indian"></div>
+              <div class="form-group"><label
+                  style="font-size:11px; font-weight:700; color:#64748B;">Country</label><input type="text"
+                  name="country" class="filter-select" style="width:100%;" placeholder="e.g. United Kingdom"></div>
+              <div class="form-group" style="grid-column:1/-1;"><label
+                  style="font-size:11px; font-weight:700; color:#64748B;">Address</label><input type="text"
+                  name="address" class="filter-select" style="width:100%;" placeholder="Full address"></div>
+
+              <div class="form-group"><label style="font-size:11px; font-weight:700; color:#64748B;">Gender</label>
+                <select name="gender" class="filter-select" style="width:100%;">
+                  <option value="">— Select Gender —</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </div>
+              <div class="form-group"><label style="font-size:11px; font-weight:700; color:#64748B;">Date of Birth</label>
+                <input type="date" name="dob" id="dob-input" class="filter-select" style="width:100%;">
+              </div>
+              <div class="form-group" style="grid-column:1/-1;"><label style="font-size:11px; font-weight:700; color:#64748B;">Age (Calculated)</label>
+                <input type="text" id="age-display" class="filter-select" style="width:100%; background:var(--bg-muted);" readonly placeholder="Select DOB first">
+              </div>
+
+              <div
+                style="grid-column:1/-1;padding-bottom:4px;border-bottom:2px solid var(--brand);margin-top:12px;margin-bottom:0">
+                <span style="font-size:13px;font-weight:700;color:var(--brand);">Education & Qualifications</span>
+              </div>
+              <div class="form-group"><label
+                  style="font-size:11px; font-weight:700; color:#64748B;">Degree</label><input type="text" name="degree"
+                  class="filter-select" style="width:100%;" placeholder="e.g. BSc Nursing"></div>
+              <div class="form-group"><label
+                  style="font-size:11px; font-weight:700; color:#64748B;">University</label><input type="text"
+                  name="university" class="filter-select" style="width:100%;" placeholder="University name"></div>
+              <div class="form-group"><label
+                  style="font-size:11px; font-weight:700; color:#64748B;">Specialty</label><input type="text"
+                  name="specialty" class="filter-select" style="width:100%;" placeholder="e.g. Mental Health"></div>
+              <div class="form-group" style="grid-column:1/-1;"><label
+                  style="font-size:11px; font-weight:700; color:#64748B;">Experience / About You</label><textarea
+                  name="experience" class="filter-select"
+                  style="width:100%;min-height:80px;resize:vertical;font-family:inherit;"
+                  placeholder="Describe your work experience..."></textarea></div>
+
+              <div
+                style="grid-column:1/-1;padding-bottom:4px;border-bottom:2px solid var(--brand);margin-top:12px;margin-bottom:0">
+                <span style="font-size:13px;font-weight:700;color:var(--brand);">Healthcare Compliance</span>
+              </div>
+              <div class="form-group"><label style="font-size:11px; font-weight:700; color:#64748B;">NMC
+                  PIN</label><input type="text" name="nmc_pin" class="filter-select" style="width:100%;"
+                  placeholder="If applicable"></div>
+              <div class="form-group"><label style="font-size:11px; font-weight:700; color:#64748B;">DBS
+                  Number</label><input type="text" name="dbs_number" class="filter-select" style="width:100%;"
+                  placeholder="DBS certificate number"></div>
+              <div class="form-group"><label style="font-size:11px; font-weight:700; color:#64748B;">Share
+                  Code</label><input type="text" name="share_code" class="filter-select" style="width:100%;"
+                  placeholder="Visa share code"></div>
+              <div class="form-group"><label style="font-size:11px; font-weight:700; color:#64748B;">Visa Type</label>
+                <select name="visa_type" class="filter-select" style="width:100%;">
+                  <option value="">— Select Visa Type —</option>
+                  <option value="British Citizen">British Citizen</option>
+                  <option value="Sponsorship Visa">Sponsorship Visa</option>
+                  <option value="Student Visa">Student Visa</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group" style="grid-column:1/-1;"><label
+                  style="font-size:11px; font-weight:700; color:#64748B;">Mandatory Training Expiry</label><input
+                  type="date" name="training_expiry" class="filter-select" style="width:100%;"></div>
+
+              <div style="grid-column:1/-1; display:flex; gap:12px; margin-top:14px;">
+                <button type="submit"
+                  style="background:var(--brand); color:white; border:none; padding:12px 28px; border-radius:8px; cursor:pointer; flex:1; font-size:14px; font-weight:600;">Save Changes</button>
+                <button type="button" id="cancel-edit-btn" class="btn-ghost" style="flex:1;">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ────── SECTION: DOCUMENTS ────── -->
+      <div id="section-documents" style="display:none">
+        <div class="card">
+          <div class="card-head" style="display:flex; justify-content:space-between; align-items:center;">
+            Document Vault
+            <div style="display:flex; gap:8px;">
+              <input type="file" id="manual-doc-upload" style="display:none;" multiple accept=".pdf"
+                onchange="handleManualUpload(this)">
+              <button onclick="$('manual-doc-upload').click()" class="doc-btn doc-btn-upload"
+                style="padding:6px 14px; font-size:11px; width:auto;">Quick Upload</button>
+            </div>
+          </div>
+          <p style="font-size:12px; color:#64748B; margin-bottom:16px;">Manage your compliance documents. You can
+            proactively upload files or respond to specific requests from the admin team.</p>
+          <div id="compliance-docs-grid"
+            style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:16px;">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /main -->
+  </div><!-- /shell -->
+
+  <!-- ═══════════ PROFILE POPUP ═══════════ -->
+  <div id="profile-popup" class="profile-popup">
+    <div class="popup-user-info">
+      <div id="popup-avatar" class="popup-avatar">?</div>
+      <div id="popup-name" class="popup-name">Loading...</div>
+      <div id="popup-email" class="popup-email">Loading...</div>
+      <div id="popup-phone" class="popup-phone">—</div>
+    </div>
+    <div class="popup-actions">
+      <button class="popup-btn popup-btn-primary" onclick="switchSection('profile'); closeProfilePopup();">View
+        Profile</button>
+    </div>
+  </div>
+
+
+  <script src="user.js"></script>
+</body>
+
+</html>

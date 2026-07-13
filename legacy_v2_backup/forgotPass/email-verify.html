@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Forgot Password - Verify Email</title>
+    <link rel="icon" type="image/png" href="../NSG-LogoFace.png">
+    <link rel="stylesheet" href="gstyle.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="right-section">
+
+        <div class="login-box">
+            <h2>Forgot Password</h2>
+            <p class="sub-text">Verify your email and OTP</p>
+
+            <form id="otp-form" novalidate>
+
+                <!-- REGISTERED EMAIL -->
+                <div class="input-group">
+                    <label for="forgot-email">Enter your registered email</label>
+                    <input type="email" id="forgot-email" name="email" placeholder="name@example.com" required autocomplete="email">
+                    <span class="error" id="forgot-email-error"></span>
+                </div>
+
+                <button type="button" id="send-otp-btn">Send OTP</button>
+
+                <!-- OTP -->
+                <div class="input-group" id="otp-group" style="display: none;">
+                    <label for="forgot-otp">Enter OTP</label>
+                    <input type="text" id="forgot-otp" name="otp" placeholder="Enter the 6-digit OTP" required>
+                    <span class="error" id="forgot-otp-error"></span>
+                </div>
+
+                <button type="submit" id="verify-otp-btn" style="display: none;">Verify OTP</button>
+
+                <p class="register">
+                    Remember your password?
+                    <a href="../login.html">Sign in</a>
+                </p>
+
+            </form>
+            <script src="email-verify.js"></script>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

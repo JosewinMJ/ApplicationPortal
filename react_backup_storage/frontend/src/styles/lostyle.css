@@ -1,0 +1,296 @@
+/* PORTED FROM ORIGINAL lostyle.css */
+.login-page-root {
+    min-height: 100vh;
+    background: url('/main.png') no-repeat center center/cover fixed;
+}
+
+.login-container-legacy {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+}
+
+.page-logo-legacy {
+    position: fixed;
+    top: 18px;
+    left: 24px;
+    z-index: 100;
+    display: inline-block;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.page-logo-legacy:hover {
+    transform: scale(1.05);
+    opacity: 0.85;
+}
+
+.page-logo-legacy img {
+    height: 130px;
+    width: 225px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.25));
+}
+
+.right-section-legacy {
+    position: absolute;
+    top: 50%;
+    right: 80px;
+    transform: translateY(-50%);
+}
+
+.login-box-legacy {
+    width: 350px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.login-box-legacy h2 {
+    text-align: center;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.sub-text-legacy {
+    text-align: center;
+    color: gray;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.input-group-legacy {
+    margin-bottom: 15px;
+}
+
+.input-group-legacy label {
+    font-size: 14px;
+    display: block;
+    margin-bottom: 5px;
+    color: #555;
+    font-weight: 600;
+}
+
+.input-group-legacy input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 14px;
+}
+
+.password-wrapper-legacy {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper-legacy input {
+    padding-right: 45px !important;
+}
+
+.password-toggle-legacy {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    transition: color 0.2s;
+    z-index: 5;
+}
+
+.password-toggle-legacy:hover {
+    color: #4a7cff;
+}
+
+.input-group-legacy input:focus {
+    border-color: #4a7cff;
+}
+
+.options-legacy {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.options-legacy a {
+    text-decoration: none;
+    color: #4a7cff;
+}
+
+.options-legacy a:hover {
+    text-decoration: underline;
+}
+
+.btn-legacy {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #4a7cff, #6b5fff);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    box-shadow: 0 4px 14px rgba(74, 124, 255, 0.35);
+}
+
+.btn-legacy:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(74, 124, 255, 0.45);
+    background: linear-gradient(135deg, #3b6be0, #5a4ee0);
+}
+
+.register-legacy {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.register-legacy a {
+    color: #4a7cff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .right-section-legacy {
+        right: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .login-container-legacy {
+        height: auto;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 15px;
+    }
+
+    .page-logo-legacy {
+        position: static;
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .page-logo-legacy img {
+        height: 100px;
+        width: auto;
+    }
+
+    .right-section-legacy {
+        position: static;
+        transform: none;
+        width: 100%;
+        max-width: 380px;
+    }
+
+    .login-box-legacy {
+        width: 100%;
+    }
+}
+
+/* Captcha Styling */
+.captcha-section-legacy {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.captcha-display-legacy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f0f4ff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px dashed #4a7cff;
+}
+
+.captcha-code-wrapper-legacy {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    position: relative;
+    padding: 0 5px;
+    background: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.captcha-char-legacy {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 24px;
+    font-weight: 900;
+    color: #1e293b;
+    user-select: none;
+    display: inline-block;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.1);
+}
+
+/* Individual character distortions */
+.captcha-char-legacy:nth-child(odd) { transform: rotate(10deg) translateY(-2px); color: #4a7cff; }
+.captcha-char-legacy:nth-child(even) { transform: rotate(-10deg) translateY(2px); color: #6b5fff; }
+.captcha-char-legacy:nth-child(3n) { font-style: italic; letter-spacing: 2px; }
+.captcha-char-legacy:nth-child(4n) { font-weight: 500; }
+
+.captcha-noise-legacy {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    background-image: 
+        radial-gradient(#4a7cff 0.5px, transparent 0.5px),
+        radial-gradient(#6b5fff 0.5px, transparent 0.5px);
+    background-size: 10px 10px;
+    background-position: 0 0, 5px 5px;
+    opacity: 0.15;
+}
+
+.refresh-captcha-legacy {
+    background: none;
+    border: none;
+    color: #4a7cff;
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    padding: 0 5px;
+}
+
+.refresh-captcha-legacy:hover {
+    transform: rotate(180deg);
+}
+
+.error {
+    color: #ff4d4d;
+    font-size: 13px;
+    margin-bottom: 15px;
+    text-align: center;
+    background: rgba(255, 77, 77, 0.1);
+    padding: 8px;
+    border-radius: 6px;
+}
+
+/* Hide default browser password reveal eye (Edge/IE) */
+input::-ms-reveal,
+input::-ms-clear {
+    display: none;
+}

@@ -1,0 +1,273 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: url('main.png') no-repeat center center/cover fixed;
+}
+
+.container {
+    position: relative;
+    height: 100vh;
+}
+
+
+
+.right-section {
+    position: absolute;
+    top: 50%;
+    right: 80px;
+    transform: translateY(-50%);
+}
+
+.login-box {
+    width: 350px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.sub-text {
+    text-align: center;
+    color: gray;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    font-size: 14px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: #4a7cff;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.options a {
+    text-decoration: none;
+    color: #4a7cff;
+}
+
+.options a:hover {
+    text-decoration: underline;
+}
+
+.captcha-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.captcha-box {
+    padding: 10px 14px;
+    background: #ddd;
+    border-radius: 5px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    min-width: 140px;
+    text-align: center;
+}
+
+.captcha-refresh {
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #f0f0f0;
+    cursor: pointer;
+    color: #333;
+    font-weight: 500;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.captcha-refresh:hover {
+    background: #e0e0e0;
+    transform: scale(1.05);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.captcha-refresh:active {
+    transform: scale(0.97);
+}
+
+.captcha-row input {
+    flex: 1;
+    min-width: 180px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.error {
+    display: block;
+    min-height: 18px;
+    margin-top: 6px;
+    color: #d32f2f;
+    font-size: 13px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #4a7cff, #6b5fff);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    box-shadow: 0 4px 14px rgba(74, 124, 255, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    transition: background 0.2s ease;
+    border-radius: inherit;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(74, 124, 255, 0.45);
+    background: linear-gradient(135deg, #3b6be0, #5a4ee0);
+}
+
+button:hover::after {
+    background: rgba(255,255,255,0.06);
+}
+
+button:active {
+    transform: translateY(0px);
+    box-shadow: 0 2px 8px rgba(74, 124, 255, 0.3);
+}
+
+/* REGISTER TEXT */
+.register {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.register a {
+    color: #4a7cff;
+    text-decoration: none;
+}
+
+.register a:hover {
+    text-decoration: underline;
+}
+
+
+/* ── Top-left logo on login/register pages ── */
+.page-logo {
+    position: fixed;
+    top: 18px;
+    left: 24px;
+    z-index: 100;
+    display: inline-block;
+    line-height: 0;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.page-logo:hover {
+    transform: scale(1.05);
+    opacity: 0.85;
+}
+.page-logo img {
+    height: 130px;
+    width: 225px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.25));
+}
+
+/* =============================================
+   RESPONSIVE — Tablet: Move box left a bit
+   ============================================= */
+@media (max-width: 900px) {
+    .right-section {
+        right: 30px;
+    }
+}
+
+/* =============================================
+   RESPONSIVE — Mobile: Center the box
+   ============================================= */
+@media (max-width: 600px) {
+    .container {
+        height: auto;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 15px;
+    }
+
+    .page-logo {
+        position: static;
+        margin-bottom: 0px; /* Reduced margin */
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .page-logo img {
+        height: 100px; /* Smaller height on mobile */
+        width: auto;
+        max-width: 200px;
+    }
+
+    .right-section {
+        position: static;
+        transform: none;
+        width: 100%;
+        max-width: 380px;
+        margin-top: -10px; /* Pull it up slightly if needed, or keep 0 */
+    }
+
+    .login-box {
+        width: 100%;
+    }
+
+    .captcha-row input {
+        min-width: 100px;
+    }
+}

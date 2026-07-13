@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurses Group — Job Application</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="NSG-LogoFace.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-wrapper">
+
+        <!-- Header -->
+        <header class="app-header">
+            <a href="home/home.html" class="back-link">&#8592; Back to Home</a>
+            <div class="header-logo">
+                <img src="NSG-Logo.png" alt="Nurses Group Logo" style="height: 65px; width: auto;">
+            </div>
+        </header>
+
+        <!-- Simplified Form Container -->
+        <div class="form-container">
+            <div class="form-title-area">
+                <h1>Job Application Form</h1>
+                <p class="form-subtitle">Please fill in your details below to apply.</p>
+            </div>
+
+            <div id="success-message" style="display: none; text-align: center; padding: 40px 20px;">
+                <div style="font-size: 64px; color: #4a7cff; margin-bottom: 20px;">✓</div>
+                <h2 style="color: #4a7cff; margin-bottom: 16px;">Application Received!</h2>
+                <p style="color: #64748b; font-size: 16px; line-height: 1.6; margin-bottom: 32px;">
+                    We have received your application. A confirmation email has been sent to your inbox. 
+                    You can track the progress and updates of your application through your user dashboard.
+                </p>
+                <div style="display: flex; gap: 16px; justify-content: center;">
+                    <a href="user dashboard/user-login.html" class="btn-submit-theme" style="text-decoration: none; display: inline-block;">Login to Dashboard</a>
+                    <a href="home/home.html" class="btn-secondary-nav" style="text-decoration: none; display: inline-block; padding: 14px 32px; border-radius: 999px;">Back to Home</a>
+                </div>
+            </div>
+
+            <form id="app-form" novalidate>
+                <div class="grid-2">
+                    <div class="field">
+                        <label>Name <span class="req-star">*</span></label>
+                        <input type="text" id="full-name" placeholder="Enter your full name" required>
+                        <p style="font-size: 10px; color: #64748b; margin-top: 2px;">Only alphabets are allowed.</p>
+                        <span class="err" id="err-name"></span>
+                    </div>
+                    <div class="field">
+                        <label>Email <span class="req-star">*</span></label>
+                        <input type="email" id="email" placeholder="Enter your email address" required>
+                        <span class="err" id="err-email"></span>
+                    </div>
+                    <div class="field">
+                        <label>Phone <span class="req-star">*</span></label>
+                        <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                        <span class="err" id="err-phone"></span>
+                    </div>
+                    <div class="field">
+                        <label>Location <span class="req-star">*</span></label>
+                        <input type="text" id="address" placeholder="Enter your current location" required>
+                        <span class="err" id="err-address"></span>
+                    </div>
+                    <div class="field">
+                        <label>Preferred Location <span class="req-star">*</span></label>
+                        <select id="pref-location" required>
+                            <option value="">-- select option --</option>
+                            <option>Yeovil</option>
+                            <option>Weymouth</option>
+                            <option>Poole</option>
+                            <option>Cardiff</option>
+                            <option>Bournemouth</option>
+                            <option>Salisbury</option>
+                            <option>Blandford</option>
+                            <option>Birdport</option>
+                            <option>Taunton</option>
+                            <option>Dorchester</option>
+                            <option>Chard</option>
+                            <option>Glastonbury</option>
+                        </select>
+                        <span class="err" id="err-location"></span>
+                    </div>
+                    <div class="field">
+                        <label>Category <span class="req-star">*</span></label>
+                        <select id="role" required>
+                            <option value="">-- select option --</option>
+                            <option>Registered General Nurse</option>
+                            <option>Healthcare Assistant</option>
+                            <option>Support Worker</option>
+                            <option>Kitchen Assistant</option>
+                        </select>
+                        <span class="err" id="err-role"></span>
+                    </div>
+                    <div class="field full-width">
+                        <label>Supporting Documents (CV / Certs)</label>
+                        <input type="file" id="cv-upload" accept=".pdf" style="padding: 10px 0;">
+                        <p style="font-size: 11px; color: #64748b; margin-top: 4px;">Optional. PDF only. Max 2MB.</p>
+                    </div>
+                    <div class="field full-width">
+                        <label>Type your message <span class="req-star">*</span></label>
+                        <textarea id="message" rows="5" placeholder="Enter your message here..." required maxlength="500"></textarea>
+                        <div style="display: flex; justify-content: space-between; margin-top: 4px;">
+                            <span class="err" id="err-message"></span>
+                            <span id="char-count" style="font-size: 11px; color: #94a3b8;">0 / 500</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="form-nav">
+                    <button type="submit" id="btn-submit" class="btn-submit-theme">Submit</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    <script src="application.js"></script>
+</body>
+
+</html>
